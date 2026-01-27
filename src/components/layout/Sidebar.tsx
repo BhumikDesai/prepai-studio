@@ -1,0 +1,109 @@
+import { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { 
+  LayoutDashboard, 
+  FileText, 
+  MessageSquare, 
+  Map, 
+  BookOpen, 
+  User, 
+  Settings,
+  ChevronLeft,
+  ChevronRight,
+  LogOut
+} from 'lucide-react';
+import { Logo } from '@/components/Logo';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+const navItems = [
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
+  { icon: FileText, label: 'Resume Analysis', path: '/resume-analysis' },
+  { icon: MessageSquare, label: 'Interview Questions', path: '/interview-questions' },
+  { icon: Map, label: 'Prep Roadmap', path: '/roadmap' },
+  { icon: BookOpen, label: 'Resources', path: '/resources' },
+];
+
+const bottomItems = [
+  { icon: User, label: 'Profile', path: '/profile' },
+  { icon: Settings, label: 'Settings', path: '/settings' },
+];
+
+export function Sidebar() {
+  const [collapsed, setCollapsed] = useState(false);
+  const location = useLocation();
+
+  return (
+    <aside 
+      className={cn(
+        "fixed left-0 top-0 h-screen bg-sidebar border-r border-sidebar-border flex flex-col transition-all duration-300 z-40",
+        collapsed ? "w-20" : "w-64"
+      )}
+    >
+      {/* Logo */}
+      <div className="p-4 border-b border-sidebar-border">
+        <Logo size={collapsed ? 'sm' : 'md'} showText={!collapsed} />
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) => cn(
+              "sidebar-item",
+              isActive && "active",
+              collapsed && "justify-center px-3"
+            )}
+          >
+            <item.icon className="h-5 w-5 flex-shrink-0" />
+            {!collapsed && <span>{item.label}</span>}
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* Bottom Navigation */}
+      <div className="p-4 border-t border-sidebar-border space-y-2">
+        {bottomItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) => cn(
+              "sidebar-item",
+              isActive && "active",
+              collapsed && "justify-center px-3"
+            )}
+          >
+            <item.icon className="h-5 w-5 flex-shrink-0" />
+            {!collapsed && <span>{item.label}</span>}
+          </NavLink>
+        ))}
+
+        <button 
+          className={cn(
+            "sidebar-item w-full text-destructive hover:bg-destructive/10",
+            collapsed && "justify-center px-3"
+          )}
+        >
+          <LogOut className="h-5 w-5 flex-shrink-0" />
+          {!collapsed && <span>Logout</span>}
+        </button>
+      </div>
+
+      {/* Collapse Toggle */}
+      <Button
+        variant="ghost"
+        size="icon"
+        className="absolute -right-3 top-20 h-6 w-6 rounded-full border border-border bg-background shadow-sm hover:bg-secondary"
+        onClick={() => setCollapsed(!collapsed)}
+      >
+        {collapsed ? (
+          <ChevronRight className="h-3 w-3" />
+        ) : (
+          <ChevronLeft className="h-3 w-3" />
+        )}
+      </Button>
+    </aside>
+  );
+}
