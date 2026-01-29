@@ -11,7 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   LogOut,
-  GraduationCap
+  GraduationCap,
+  Briefcase
 } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
@@ -19,6 +20,7 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
+  { icon: Briefcase, label: 'My Portfolio', path: '/portfolio' },
   { icon: FileText, label: 'Resume Analysis', path: '/resume-analysis' },
   { icon: MessageSquare, label: 'Interview Questions', path: '/interview-questions' },
   { icon: GraduationCap, label: 'CGPA Checker', path: '/cgpa-checker' },
