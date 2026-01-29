@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ResumeAnalysis from "./pages/ResumeAnalysis";
 import InterviewQuestions from "./pages/InterviewQuestions";
+import CGPAChecker from "./pages/CGPAChecker";
 import Roadmap from "./pages/Roadmap";
 import Resources from "./pages/Resources";
 import Profile from "./pages/Profile";
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/resume-analysis" element={<ResumeAnalysis />} />
             <Route path="/interview-questions" element={<InterviewQuestions />} />
+            <Route path="/cgpa-checker" element={<CGPAChecker />} />
             <Route path="/roadmap" element={<Roadmap />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/profile" element={<Profile />} />

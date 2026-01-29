@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   FileText, 
@@ -10,7 +10,8 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  LogOut
+  LogOut,
+  GraduationCap
 } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,7 @@ const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
   { icon: FileText, label: 'Resume Analysis', path: '/resume-analysis' },
   { icon: MessageSquare, label: 'Interview Questions', path: '/interview-questions' },
+  { icon: GraduationCap, label: 'CGPA Checker', path: '/cgpa-checker' },
   { icon: Map, label: 'Prep Roadmap', path: '/roadmap' },
   { icon: BookOpen, label: 'Resources', path: '/resources' },
 ];
@@ -32,6 +34,13 @@ const bottomItems = [
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Clear any stored data and redirect to landing
+    localStorage.clear();
+    navigate('/');
+  };
 
   return (
     <aside 
@@ -81,6 +90,7 @@ export function Sidebar() {
         ))}
 
         <button 
+          onClick={handleLogout}
           className={cn(
             "sidebar-item w-full text-destructive hover:bg-destructive/10",
             collapsed && "justify-center px-3"
