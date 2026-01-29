@@ -3,7 +3,8 @@ import { StatCard } from '@/components/dashboard/StatCard';
 import { AIInsightCard } from '@/components/dashboard/AIInsightCard';
 import { ProgressChart } from '@/components/dashboard/ProgressChart';
 import { ScoreRing } from '@/components/ScoreRing';
-import { FileText, MessageSquare, Target, Clock, ArrowRight } from 'lucide-react';
+import { CGPAWidget } from '@/components/portfolio/CGPAWidget';
+import { FileText, MessageSquare, Target, Clock, ArrowRight, Briefcase, Github, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 
@@ -128,8 +129,38 @@ export default function Dashboard() {
             <ProgressChart />
           </div>
 
-          {/* Right Column - AI Insights */}
+          {/* Right Column - AI Insights & Portfolio */}
           <div className="space-y-6">
+            {/* CGPA Quick View */}
+            <CGPAWidget initialCgpa={8.5} compact={false} />
+
+            {/* Portfolio Quick Access */}
+            <div className="glass-card p-6">
+              <h3 className="font-display font-semibold mb-4 flex items-center gap-2">
+                <Briefcase className="h-5 w-5 text-primary" />
+                Your Portfolio
+              </h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                Build your professional portfolio with projects, skills, and connect your GitHub & LinkedIn.
+              </p>
+              <div className="flex items-center gap-2 mb-4">
+                <div className="p-2 rounded-lg bg-secondary">
+                  <Github className="h-4 w-4" />
+                </div>
+                <div className="p-2 rounded-lg bg-secondary">
+                  <Linkedin className="h-4 w-4 text-[#0A66C2]" />
+                </div>
+                <span className="text-xs text-muted-foreground ml-2">Connect your profiles</span>
+              </div>
+              <Button 
+                className="w-full bg-gradient-hero text-white"
+                onClick={() => navigate('/portfolio')}
+              >
+                Build Portfolio
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+
             <AIInsightCard insights={insights} />
 
             {/* Recent Questions */}
