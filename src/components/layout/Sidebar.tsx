@@ -12,7 +12,12 @@ import {
   ChevronRight,
   LogOut,
   GraduationCap,
-  Briefcase
+  Briefcase,
+  Video,
+  Brain,
+  Search,
+  Bot,
+  Calendar
 } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
@@ -22,8 +27,13 @@ const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
   { icon: Briefcase, label: 'My Portfolio', path: '/portfolio' },
   { icon: FileText, label: 'Resume Analysis', path: '/resume-analysis' },
-  { icon: MessageSquare, label: 'Interview Questions', path: '/interview-questions' },
-  { icon: GraduationCap, label: 'CGPA Checker', path: '/cgpa-checker' },
+  { icon: MessageSquare, label: 'AI Interview Q&A', path: '/interview-questions' },
+  { icon: Video, label: 'Mock Interview', path: '/mock-interview' },
+  { icon: Bot, label: 'AI Career Chat', path: '/ai-chat' },
+  { icon: Brain, label: 'Aptitude Test', path: '/aptitude' },
+  { icon: Search, label: 'Job Finder', path: '/job-finder' },
+  { icon: GraduationCap, label: 'CGPA Tools', path: '/cgpa-checker' },
+  { icon: Calendar, label: 'Attendance', path: '/attendance' },
   { icon: Map, label: 'Prep Roadmap', path: '/roadmap' },
   { icon: BookOpen, label: 'Resources', path: '/resources' },
 ];
@@ -57,7 +67,7 @@ export function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
@@ -69,13 +79,13 @@ export function Sidebar() {
             )}
           >
             <item.icon className="h-5 w-5 flex-shrink-0" />
-            {!collapsed && <span>{item.label}</span>}
+            {!collapsed && <span className="text-sm">{item.label}</span>}
           </NavLink>
         ))}
       </nav>
 
       {/* Bottom Navigation */}
-      <div className="p-4 border-t border-sidebar-border space-y-2">
+      <div className="p-3 border-t border-sidebar-border space-y-1">
         {bottomItems.map((item) => (
           <NavLink
             key={item.path}
@@ -87,7 +97,7 @@ export function Sidebar() {
             )}
           >
             <item.icon className="h-5 w-5 flex-shrink-0" />
-            {!collapsed && <span>{item.label}</span>}
+            {!collapsed && <span className="text-sm">{item.label}</span>}
           </NavLink>
         ))}
 
@@ -99,7 +109,7 @@ export function Sidebar() {
           )}
         >
           <LogOut className="h-5 w-5 flex-shrink-0" />
-          {!collapsed && <span>Logout</span>}
+          {!collapsed && <span className="text-sm">Logout</span>}
         </button>
       </div>
 
