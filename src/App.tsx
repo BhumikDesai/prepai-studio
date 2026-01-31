@@ -15,6 +15,11 @@ import Resources from "./pages/Resources";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import Portfolio from "./pages/Portfolio";
+import MockInterview from "./pages/MockInterview";
+import AIChat from "./pages/AIChat";
+import Aptitude from "./pages/Aptitude";
+import JobFinder from "./pages/JobFinder";
+import Attendance from "./pages/Attendance";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +43,11 @@ const App = () => (
             <Route path="/profile" element={<Profile />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/mock-interview" element={<MockInterview />} />
+            <Route path="/ai-chat" element={<AIChat />} />
+            <Route path="/aptitude" element={<Aptitude />} />
+            <Route path="/job-finder" element={<JobFinder />} />
+            <Route path="/attendance" element={<Attendance />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
